@@ -13,7 +13,7 @@ class Student:
     Represents a student in the Academic Portal.
 
     All sensitive attributes (matric_number, full_name, cgpa, tuition_balance)
-    are stored as private attributes and can only be accessed or modified
+    are stored as private attributes and can only be accessed or modified 
     through validated getter and setter methods, enforcing encapsulation.
     """
 
