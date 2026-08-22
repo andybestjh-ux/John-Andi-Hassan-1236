@@ -1,0 +1,32 @@
+
+
+① Properties of an Effective Hash Function
+
+An effective hash function is the foundation of any hash table. For an assignment, you should list and describe these core properties:
+
+· Deterministic: Given the same input, it must always produce the exact same output hash.
+· Uniform Distribution: It should distribute keys evenly across the hash table buckets. This minimizes clustering and collisions.
+· Avalanche Effect (Sensitivity): A very small change in the input (e.g., flipping a single bit) should result in a significantly different hash output.
+· Efficiency (Speed): The computation of the hash must be fast (ideally O(1) time complexity) so the table remains performant.
+· Collision Resistance: It should be mathematically difficult to find two different inputs that produce the exact same hash output.
+· Low Cost: It should not require extensive memory or computational resources to compute.
+
+---
+
+2 - Load Factor (α)
+
+This is a critical performance metric for hash tables. Here is what you need to cover:
+
+· Definition: The load factor is defined by the formula:
+  
+
+\alpha = \frac{n}{m}
+] 
+Where:
+    *   n = Number of elements currently stored in the hash table.
+    *   m = Total number of available slots/buckets in the hash table.
+
+· Impact on Performance:
+  · Low Load Factor (e.g., α < 0.5): Very few collisions. Operations like search, insert, and delete average to O(1). The downside is wasted memory space.
+  · High Load Factor (e.g., α > 1.0): Collisions become frequent, degrading performance as the chains grow or you need more probing. Complexity increases towards O(n).
+· Resizing (Rehashing): Most programming languages (like Java's HashMap or Python's dict) use a default load factor of 0.75. When α exceeds this threshold, the table dynamically doubles its size (increases m) to bring the load factor back down and maintain fast access speeds.
